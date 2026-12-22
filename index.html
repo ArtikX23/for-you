@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Для тебя 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:calc(56px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
+ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2790%27%20height%3D%2790%27%3E%3Cg%20fill%3D%27white%27%20fill-opacity%3D%27.28%27%3E%3Cpath%20d%3D%27M22%2032C4%2021%2011%206%2022%2016%2033%206%2040%2021%2022%2032Z%27/%3E%3Cpath%20d%3D%27M67%2077C49%2066%2056%2051%2067%2061%2078%2051%2085%2066%2067%2077Z%27/%3E%3Ccircle%20cx%3D%2768%27%20cy%3D%2722%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2768%27%20r%3D%273%27/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#8e2f6b,#c2477f 50%,#6d4aa8) fixed #9c3a75;
+ color:#7a2e4d;font-family:Comfortaa,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+[hidden]{display:none!important}
+#story,.screen{width:100%;max-width:400px}
+.card{position:relative;background:#fffafc;border:3px dashed #f7a8c4;border-radius:36px;padding:52px 24px 32px;margin-bottom:64px;
+ box-shadow:0 16px 36px rgba(214,70,125,.2);animation:appear .9s ease both}
+.card::before{content:"🎀";position:absolute;top:-38px;left:0;right:0;font-size:56px}
+h1,h2,.last{font-family:Pacifico,cursive;font-weight:400;line-height:1.6}
+h1{font-size:1.5rem;margin-bottom:28px}
+h2{font-size:1.35rem;margin-bottom:14px}
+p{font-size:1.05rem;line-height:1.95;font-weight:500}
+button{font:700 1rem Comfortaa,system-ui,sans-serif;color:#fff;background:#e8588a;border:0;border-radius:99px;padding:17px 26px;margin-top:22px;
+ box-shadow:0 5px 0 #bd3566;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .2s}
+button:active{transform:scale(.93)}
+#gift{background:none;box-shadow:none;font-size:6rem;padding:0 20px;animation:wiggle 1.6s infinite}
+#gift.open{animation:appear .7s}
+.note{margin-top:18px;animation:appear .7s both}
+.stars{margin-bottom:44px;font-size:1.4rem;letter-spacing:12px}
+.last{font-size:1.5rem;margin-bottom:24px}
+.pop,.fly{position:fixed;pointer-events:none;z-index:5}
+.pop{animation:pop 1s ease-out forwards}
+.fly{bottom:-50px;font-size:26px;animation:fly linear forwards}
+@keyframes appear{from{opacity:0;transform:translateY(28px) scale(.94)}}
+@keyframes pop{to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.5)}}
+@keyframes fly{to{transform:translateY(-120vh) rotate(30deg)}}
+@keyframes wiggle{0%,70%,100%{transform:none}78%{transform:rotate(-9deg)}88%{transform:rotate(9deg)}}
+.last,.stars{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.sig{font-family:Pacifico,cursive;color:#fff;text-align:right;text-shadow:0 2px 8px rgba(0,0,0,.35);margin:-20px 4px 28px 0}
+.sig{font-size:1.5rem;line-height:1.8}
+.last{font-size:2.1rem}
+</style>
+</head>
+<body>
+<main class="card screen" id="start">
+ <h1>если ты здесь, значит, ты прочитала моё новогоднее письмо), посмотри ниже 💌</h1>
+ <button type="button" id="open">Нажми сюда 😋</button>
+</main>
+
+<div id="story" hidden>
+ <section class="card">
+  <p>я очень рад что этот новый год мы празднуем вместе, что у меня появился столь важный человек рядом со мной, которого я искренне люблю и ценю. спасибо за то, что ты есть, люблю тебя 💘</p>
+  <button type="button" id="more">Ещё кое-что для тебя 💌</button>
+ </section>
+
+ <section class="card" id="extra" hidden>
+  <h2>для моей малюлюлюсенькой лялке 😋🥰</h2>
+  <p>мне хочется, чтобы в новом году ты была искренне счастлива, никогда ни о чём не жалела, чтоб шла только вперёд. как ты делаешь меня счастливым, так и я стараюсь делать тебя самой счастливой на свете зай 😊</p>
+ </section>
+
+ <section class="card">
+  <h2>нужны обнимашки?</h2>
+  <button type="button" id="hug">Обнять 🫂</button>
+  <p class="note" id="hugText" aria-live="polite" hidden>и я тебя обнимаю моя хорошая, очен очен крепко🥰</p>
+ </section>
+
+ <section class="card">
+  <h2>а эта твой подарочек на новый год:)</h2>
+  <button type="button" id="gift" aria-label="Открыть подарок">🎁</button>
+  <p class="note" id="giftText" aria-live="polite">нажми на коробочку</p>
+ </section>
+
+ <div class="stars" aria-hidden="true">🫂💋❤️‍🩹😊🤗</div>
+ <p class="sig">от твоего тираннозавра 😆<br><span style="display:inline-block;margin-right:40px">с любовью 💋😊</span></p>
+  <p class="last">ты незаменима 🤗</p>
+</div>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+var icons = ['💗','💖','💕','🎀','⭐'];
+function add(cls, x, y){
+  var h = document.createElement('span');
+  h.className = cls;
+  h.textContent = icons[Math.floor(Math.random() * icons.length)];
+  h.style.left = x + 'px';
+  if (cls === 'pop') {
+    h.style.top = y + 'px';
+    h.style.setProperty('--x', (Math.random() * 100 - 50) + 'px');
+    h.style.setProperty('--y', (-30 - Math.random() * 70) + 'px');
+  } else {
+    h.style.animationDuration = (2 + Math.random() * 2) + 's';
+  }
+  h.addEventListener('animationend', function(){ h.remove(); });
+  document.body.appendChild(h);
+}
+function shower(n){
+  for (var i = 0; i < n; i++) setTimeout(function(){ add('fly', Math.random() * (innerWidth - 30)); }, i * 35);
+}
+document.addEventListener('pointerdown', function(e){
+  for (var i = 0; i < 4; i++) add('pop', e.clientX - 10, e.clientY - 10);
+});
+function show(el){
+  el.hidden = false;
+  setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'center'}); }, 100);
+}
+$('open').onclick = function(){
+  this.disabled = true;
+  shower(60);
+  $('start').style.transition = 'opacity 1.2s';
+  $('start').style.opacity = 0;
+  setTimeout(function(){ $('start').hidden = true; $('story').hidden = false; scrollTo(0, 0); }, 1300);
+};
+$('more').onclick = function(){ this.hidden = true; show($('extra')); shower(20); };
+$('hug').onclick = function(){ show($('hugText')); shower(25); };
+$('gift').onclick = function(){
+  this.textContent = '💝';
+  this.className = 'open';
+  $('giftText').textContent = 'внутри купон: бесконечные обнимашки, поцелуйчики и моя любовь. срок действия: всегда 💋';
+  shower(30);
+};
+</script>
+</body>
+</html>
